@@ -7,13 +7,12 @@ module.exports = {
     const cmd = client.commands.get(interaction.commandName);
     if (!cmd) return;
 
-    // simple per-user cooldown
     const key = `${cmd.data.name}:${interaction.user.id}`;
     const wait = (cmd.cooldown ?? 3) * 1000;
     const last = cooldowns.get(key) ?? 0;
     if (Date.now() - last < wait) {
       const left = ((wait - (Date.now() - last)) / 1000).toFixed(1);
-      return interaction.reply({ content: `slow down — try again in ${left}s`, ephemeral: true });
+      return interaction.reply({ content: `slow down - try again in ${left}s`, ephemeral: true });
     }
     cooldowns.set(key, Date.now());
 

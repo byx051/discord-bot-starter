@@ -1,6 +1,6 @@
 # discord-bot-starter
 
-a clean discord.js v14 starter — drop a file in `src/commands`, it becomes a slash command.
+a clean discord.js v14 starter: drop a file in `src/commands`, it becomes a slash command.
 
 ## features
 - file-based command + event loader
@@ -19,7 +19,6 @@ npm start
 
 ## adding a command
 ```js
-// src/commands/hello.js
 const { SlashCommandBuilder } = require("discord.js");
 
 module.exports = {
